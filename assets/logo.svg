@@ -1,0 +1,18 @@
+<svg role="img" aria-label="Lumo IPTV logo" xmlns="http://www.w3.org/2000/svg" viewBox="20 14 68 46.24">
+  <defs>
+    <radialGradient id="hl" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#B44CFF" stop-opacity=".95"/><stop offset="1" stop-color="#B44CFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="hr" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#2E9BFF" stop-opacity=".95"/><stop offset="1" stop-color="#2E9BFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ht" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF4FD8" stop-opacity=".85"/><stop offset="1" stop-color="#FF4FD8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="hb" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF8A2A" stop-opacity=".9"/><stop offset="1" stop-color="#FF8A2A" stop-opacity="0"/></radialGradient>
+    <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1C1640"/><stop offset="1" stop-color="#07060F"/></linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C77DFF"/><stop offset=".5" stop-color="#FF7AD9"/><stop offset="1" stop-color="#4FB2FF"/></linearGradient>
+    <linearGradient id="play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9C8FF"/></linearGradient>
+    <linearGradient id="txt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C77DFF"/><stop offset=".5" stop-color="#FF8A5C"/><stop offset="1" stop-color="#4FB2FF"/></linearGradient>
+  </defs>
+  <ellipse cx="33.2" cy="41" rx="16.8" ry="23.75" fill="url(#hl)"/>
+  <ellipse cx="74.8" cy="41" rx="16.8" ry="23.75" fill="url(#hr)"/>
+  <ellipse cx="54" cy="27.25" rx="30.0" ry="11.25" fill="url(#ht)"/>
+  <ellipse cx="54" cy="55.5" rx="30.0" ry="10.5" fill="url(#hb)"/>
+  <rect x="34.0" y="28.5" width="40" height="25" rx="3.0" fill="url(#scr)" stroke="url(#rim)" stroke-width="1.7500000000000002"/>
+  <path d="M50.85,36.875 L58.65,41 L50.85,45.125 Z" fill="url(#play)" stroke="url(#play)" stroke-width="1.25" stroke-linejoin="round"/>
+  <rect x="47.6" y="56.0" width="12.8" height="1.7500000000000002" rx="0.8750000000000001" fill="#E9E4FF" opacity=".85"/></svg>

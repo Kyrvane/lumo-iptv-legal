@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kyrvane.github.io/lumo-iptv-legal/sitemap.xml
