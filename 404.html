@@ -39,6 +39,7 @@
 <h1>Page not found</h1>
 <p>This page does not exist. You may find what you need here:</p>
 <ul class="check">
+<li><a href="https://kyrvane.github.io/lumo-iptv-legal/beta.html">Founding Beta: sign up</a></li>
 <li><a href="https://kyrvane.github.io/lumo-iptv-legal/home.html">Lumo IPTV home</a></li>
 <li><a href="https://kyrvane.github.io/lumo-iptv-legal/support.html">Support</a></li>
 <li><a href="https://kyrvane.github.io/lumo-iptv-legal/">Privacy Policy</a></li>
@@ -46,6 +47,23 @@
 <li><a href="https://kyrvane.github.io/lumo-iptv-legal/delete-account.html">Delete your account</a></li>
 </ul>
 </div>
+<script>
+// A misspelled address of a page that does exist (Beta.html, beta.html., beta.html/ ...): go to the right page.
+(() => {
+  const base = "/lumo-iptv-legal/";
+  let path = location.pathname;
+  try { path = decodeURIComponent(path); } catch { /* keep it as it is */ }
+  if (!path.toLowerCase().startsWith(base)) return;
+  const pages = { beta: "beta.html", "beta-feedback": "beta-feedback.html", home: "home.html", support: "support.html", terms: "terms.html", "delete-account": "delete-account.html", privacy: "" };
+  for (const part of path.slice(base.length).toLowerCase().split("/")) {
+    const name = (part.trim().match(/^[a-z-]+/) || [""])[0].replace(/-+$/, "");
+    if (!Object.hasOwn(pages, name)) continue;
+    const to = base + pages[name];
+    if (to !== location.pathname) location.replace(to + location.search + location.hash); // never onto itself: no loop
+    return;
+  }
+})();
+</script>
 </main>
 <footer class="site-footer">
   <div class="wrap">
