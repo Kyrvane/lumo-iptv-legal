@@ -37,6 +37,13 @@
     why3H: 'Grote lijsten, duidelijke gids', why3P: 'Grote M3U- en Xtream Codes-lijsten lopen soepel, met een leesbare tv-gids en aparte onderdelen voor Live tv, Films en Series.',
     perks: '<li><b>Maar 100 plekken</b> voor Founding Beta Testers</li><li><b>1 maand Lumo Premium gratis</b> tijdens de test</li><li><b>1 volledig jaar gratis</b> na de lancering, als je 14 dagen test</li>',
     nospam: 'Geen spam. We mailen je alleen over de Founding Beta: je code, de start van de bèta en een paar korte testmomenten. Geen nieuwsbrief, en we delen je adres nooit.',
+    nowH: 'Belangrijk: Nu bètacodes, download via Google Play na verificatie',
+    nowP: 'Op dit moment delen we alleen persoonlijke bètacodes uit om je plek te reserveren. Lumo IPTV <b>wacht momenteel op verificatie door Google</b>. Zodra Google de app goedkeurt, kun je deze downloaden in de Google Play Store en activeren met de code die je hebt ontvangen.',
+    n1h: 'Ontvang nu je code', n1p: 'Meld je hieronder aan. De eerste 100 krijgen hun persoonlijke code meteen per e-mail.',
+    n2h: 'Google verifieert de app', n2p: 'Je kunt Lumo IPTV nu nog niet downloaden. Bewaar je code goed.',
+    n3h: 'Downloaden en activeren', n3p: 'Na goedkeuring mailen we je de Google Play-link. Activeer met je code.',
+    keepH: 'Bewaar je code goed: je kunt de app nu nog niet downloaden',
+    keepP: 'Lumo IPTV wacht nog op verificatie door Google. De downloadlink in Google Play komt pas beschikbaar als Google de verificatie heeft afgerond en de app heeft goedgekeurd. We mailen je dan, en je activeert de app met je code.',
     discord: 'Praat mee met de testers op Discord', close: 'Sluiten',
   };
   const EN_EXTRA = {
@@ -66,15 +73,18 @@
   const MAIL = {
     nl: { counterLabel: 'Aanmelden is open', note: 'Eerste ronde: de gesloten test (Alpha) van Lumo IPTV op Google Play. Maximaal 100 plekken.',
       s2h: 'Uitnodiging ontvangen', s2p: 'Zodra er genoeg testers zijn aangemeld, zetten we je e-mailadres in de gesloten test (Alpha) op Google Play en mailen we je de installatielink en je persoonlijke bèta-code (30 dagen gratis Premium tijdens de test). Tot die tijd sta je op de lijst.',
+      n1h: 'Meld je nu aan', n1p: 'Meld je hieronder aan. Je persoonlijke code mailen we je later.',
       submit: 'Aanmelden per e-mail' },
     en: { counterLabel: 'Sign-up is open', note: 'First round: the closed test (Alpha) of Lumo IPTV on Google Play. Up to 100 places.',
       s2h: 'Get your invite', s2p: 'As soon as enough testers have signed up, we add your e-mail address to the closed test (Alpha) on Google Play and e-mail you the install link and your personal beta code (30 days of free Premium during the test). Until then you are on the list.',
+      n1h: 'Sign up now', n1p: 'Sign up below. We e-mail you your personal code later.',
       submit: 'Sign up by e-mail' },
   };
   function applyMail() {
     const m = MAIL[lang];
     document.querySelectorAll('[data-i=counterLabel]').forEach((el) => { el.textContent = m.counterLabel; });
     document.querySelectorAll('[data-i=s2h]').forEach((el) => { el.textContent = m.s2h; });
+    ['n1h', 'n1p'].forEach((k) => document.querySelectorAll(`[data-i=${k}]`).forEach((el) => { el.textContent = m[k]; }));
     document.querySelectorAll('[data-i=s2p]').forEach((el) => { el.textContent = m.s2p; });
     document.querySelectorAll('.bx-c-big, .bx-bar').forEach((el) => { el.hidden = true; });
     const note = document.querySelector('#bx-note'); if (note) note.textContent = m.note;
@@ -158,6 +168,7 @@
     const done = $('#bx-done');
     done.querySelector('h2').innerHTML = t('mailH');
     done.querySelector('p').innerHTML = `${t('mailP')}<br><br><a class="btn btn-primary" href="${href}">${lang === 'nl' ? 'Open e-mail' : 'Open e-mail'}</a><br><br><span class="muted">${t('mailAlt')}</span>`;
+    const keep = $('#bx-keep'); if (keep) keep.hidden = true; // no code yet in this fallback
     f.hidden = true; done.hidden = false; done.scrollIntoView({ behavior: 'smooth', block: 'center' });
     location.href = href;
   }

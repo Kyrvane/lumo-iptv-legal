@@ -31,6 +31,20 @@
 .bx-step-grid h3 { margin: 12px 0 6px; }
 .bx-step-grid p { margin: 0; color: #cdd3dc; }
 .bx-join { padding: 40px 0 56px; }
+.bx-now { margin: 0 0 22px; padding: 24px 28px; border-radius: 22px; border: 2px solid #fbbf24; background: linear-gradient(180deg, rgba(251,191,36,.14), rgba(251,191,36,.05)); }
+.bx-now h2 { margin: 0 0 10px; color: #fde68a; font-size: clamp(1.25rem, 3.2vw, 1.6rem); line-height: 1.25; }
+.bx-now > p { margin: 0; color: #f3f4f6; }
+.bx-now-steps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.bx-now-steps li { margin: 0; padding: 14px; border-radius: 14px; background: rgba(0,0,0,.45); border: 1px solid rgba(251,191,36,.3); }
+.bx-now-steps li.on { border-color: #fbbf24; }
+.bx-now-steps li > b { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-bottom: 8px; border-radius: 50%; border: 2px solid #fbbf24; color: #fde68a; }
+.bx-now-steps li.on > b { background: #fbbf24; color: #1a1200; }
+.bx-now-steps strong { display: block; color: #fff; line-height: 1.3; }
+.bx-now-steps span { display: block; margin-top: 4px; color: #d6dae1; font-size: .9rem; line-height: 1.45; }
+.bx-keep { margin: 16px 0; padding: 16px 18px; border-radius: 14px; border: 2px solid #fbbf24; background: rgba(251,191,36,.1); }
+.bx-keep strong { color: #fde68a; } .bx-keep p { margin: 6px 0 0; color: #f3f4f6; }
+.bx-now[hidden], .bx-keep[hidden] { display: none; }
+@media (max-width: 640px) { .bx-now { padding: 20px 18px; } .bx-now-steps { grid-template-columns: 1fr; } .bx-now-steps li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; } .bx-now-steps li > b { margin: 0; } }
 .bx-form { padding: 28px; display: grid; gap: 8px; }
 .bx-form[hidden], .bx-done[hidden] { display: none; } /* the grid above would otherwise keep a hidden form on screen */
 .bx-form h2 { margin: 0 0 10px; }
@@ -105,3 +119,6 @@
 }
 @media (max-width: 480px) { .bx-shot-grid { grid-template-columns: 1fr; } .bx-devices { grid-template-columns: 1fr; } .bx-form, .bx-fb { padding: 20px; } }
 @media (prefers-reduced-motion: reduce) { .bx-bar i, .bx-zoom img { transition: none; } .bx-zoom:hover img { transform: none; } }
+/* Narrow screens: the sticky header wraps to more lines, so a jump to #join stops lower and the notice stays visible. */
+@media (max-width: 480px) { #join { scroll-margin-top: 45px; } }
+@media (max-width: 360px) { #join { scroll-margin-top: 95px; } }
