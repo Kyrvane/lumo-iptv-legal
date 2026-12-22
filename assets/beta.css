@@ -65,9 +65,43 @@
 .bx-stars button[aria-pressed="true"] { color: #001318; background: #22d3ee; border-color: #22d3ee; }
 .bx-stars button:focus-visible { outline: 3px solid #22d3ee; outline-offset: 2px; }
 .bx-fb textarea { min-height: 130px; resize: vertical; }
+/* What Lumo is, and that it brings no content (hero) */
+.bx-what { margin: 6px 0 10px; font-weight: 600; color: #fff; font-size: 1.05rem; }
+.bx-byoc { margin: 14px 0 0; padding: 12px 14px; border: 1px solid rgba(34,211,238,.35); border-radius: 12px; background: rgba(34,211,238,.06); color: #cdd3dc; font-size: .95rem; }
+.bx-byoc b { color: var(--cyan); }
+/* Screens of the app, with a lightbox */
+.bx-shots-note { margin: -4px 0 18px; }
+.bx-video { margin: 0 0 22px; }
+.bx-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; border: 1px solid rgba(255,255,255,.08); }
+.bx-video figcaption { margin-top: 8px; color: var(--muted); font-size: .92rem; }
+.bx-credit { display: block; margin-top: 4px; font-size: .8rem; opacity: .85; }
+.bx-shot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.bx-shot-grid figure { margin: 0; }
+.bx-zoom { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #000; cursor: zoom-in; }
+.bx-zoom img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; transition: transform .25s ease; }
+.bx-zoom:hover img, .bx-zoom:focus-visible img { transform: scale(1.02); }
+.bx-zoom:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.bx-shot-grid figcaption { margin-top: 8px; color: var(--muted); font-size: .92rem; }
+.bx-lightbox { width: min(96vw, 1400px); max-height: 94vh; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: #000; color: #fff; }
+.bx-lightbox::backdrop { background: rgba(0,0,0,.85); }
+.bx-lightbox img { display: block; width: 100%; height: auto; max-height: 82vh; object-fit: contain; }
+.bx-lightbox p { margin: 10px 16px 14px; color: #cdd3dc; }
+.bx-lb-close { position: absolute; top: 10px; right: 10px; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(0,0,0,.7); color: #fff; font-weight: 700; cursor: pointer; }
+/* Why Lumo */
+.bx-why-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.bx-why-grid article { padding: 22px; border-radius: 16px; }
+.bx-why-grid h3 { margin: 0 0 8px; font-size: 1.12rem; }
+.bx-why-grid p { margin: 0; color: #cdd3dc; }
+/* Next to the button */
+.bx-perks { list-style: none; margin: 18px 0 4px; padding: 12px 14px; border-radius: 12px; background: rgba(74,222,128,.07); border: 1px solid rgba(74,222,128,.3); display: grid; gap: 6px; }
+.bx-perks li::before { content: "★ "; color: var(--green); }
+.bx-nospam { margin: 10px 0 0; color: var(--muted); font-size: .88rem; }
+.bx-discord { margin: 16px 0 0; }
+.bx-discord[hidden] { display: none; }
 @media (max-width: 820px) {
   .bx-hero-grid { grid-template-columns: 1fr; }
+  .bx-why-grid { grid-template-columns: 1fr; }
   .bx-step-grid { grid-template-columns: 1fr; }
 }
-@media (max-width: 480px) { .bx-devices { grid-template-columns: 1fr; } .bx-form, .bx-fb { padding: 20px; } }
-@media (prefers-reduced-motion: reduce) { .bx-bar i { transition: none; } }
+@media (max-width: 480px) { .bx-shot-grid { grid-template-columns: 1fr; } .bx-devices { grid-template-columns: 1fr; } .bx-form, .bx-fb { padding: 20px; } }
+@media (prefers-reduced-motion: reduce) { .bx-bar i, .bx-zoom img { transition: none; } .bx-zoom:hover img { transform: none; } }

@@ -26,6 +26,18 @@
     mailP: 'De automatische aanmelding is nog niet actief. Je e-mailprogramma opent nu met je aanmelding voor <b>lumoiptv.official@gmail.com</b>: druk op Verzenden. Zodra er genoeg testers zijn aangemeld, zetten we je e-mailadres in de test van Google Play en sturen we je de installatielink en je bèta-code.',
     mailAlt: 'Opent er niets? Stuur dan zelf een e-mail naar lumoiptv.official@gmail.com met je Google Play-e-mailadres en je apparaat.',
     fbSend: 'Versturen', fbThanks: 'Dank je! Je feedback is binnen.', fbNoLink: 'Open deze pagina via de link in je e-mail.',
+    what: 'Lumo IPTV is een snelle, moderne mediaspeler voor Android TV, Google TV en Android. Windows volgt later.',
+    byoc: '<b>Breng je eigen content mee.</b> Lumo IPTV is alleen een speler: het levert of verkoopt geen zenders, afspeellijsten, films of series. Je voegt je eigen IPTV-dienst toe (M3U of Xtream Codes).',
+    shotsH: 'Een eerste blik op de app', shotsNote: 'Schermen van Lumo IPTV op een Google TV Streamer, met democontent. Tik op een scherm om het te vergroten.',
+    vidCap: 'Lumo IPTV op een Google TV Streamer: Home, Live tv en een film (demozenders, zonder geluid).', vidCredit: 'Video in de demo: Big Buck Bunny, © 2008 Blender Foundation, www.bigbuckbunny.org, gelicentieerd onder CC BY 3.0.',
+    capLive: 'Live tv met beeld en gids naast elkaar', capHome: 'Home: alles wat je kijkt op één plek', capFilms: 'Films met zoeken en filters', capSeries: 'Series, overzichtelijk gesorteerd',
+    whyH: 'Waarom Lumo IPTV?',
+    why1H: 'Geen reclame, licht en snel', why1P: 'Geen advertenties en geen rommel. Een rustige, OLED-zwarte interface die snel start en soepel blijft, ook op goedkope boxen met 2 GB geheugen.',
+    why2H: 'Eén app voor tv en telefoon', why2P: 'Dezelfde Lumo op je tv, box, tablet en telefoon, en je telefoon werkt als afstandsbediening. Een Windows-versie volgt later.',
+    why3H: 'Grote lijsten, duidelijke gids', why3P: 'Grote M3U- en Xtream Codes-lijsten lopen soepel, met een leesbare tv-gids en aparte onderdelen voor Live tv, Films en Series.',
+    perks: '<li><b>Maar 100 plekken</b> voor Founding Beta Testers</li><li><b>1 maand Lumo Premium gratis</b> tijdens de test</li><li><b>1 volledig jaar gratis</b> na de lancering, als je 14 dagen test</li>',
+    nospam: 'Geen spam. We mailen je alleen over de Founding Beta: je code, de start van de bèta en een paar korte testmomenten. Geen nieuwsbrief, en we delen je adres nooit.',
+    discord: 'Praat mee met de testers op Discord', close: 'Sluiten',
   };
   const EN_EXTRA = {
     left: (o, t) => `${o} of ${t} Founding Beta places left`, full: (t, w) => `All ${t} places are taken. Join the waitlist${w ? ` (${w} waiting)` : ''}.`,
@@ -175,4 +187,28 @@
       } catch (err) { msg.textContent = err instanceof TypeError ? t('errNet') : err.message; btn.disabled = false; }
     });
   }
+
+  // Screens: enlarge in a lightbox (a <dialog>; Esc and the Close button shut it, focus returns to the screen).
+  const lb = $('#bx-lightbox');
+  document.querySelectorAll('.bx-zoom').forEach((b) => b.addEventListener('click', () => {
+    const img = b.querySelector('img'); const cap = b.closest('figure')?.querySelector('figcaption');
+    if (!lb || typeof lb.showModal !== 'function') { window.open(img.currentSrc || img.src, '_blank', 'noopener'); return; }
+    $('#bx-lb-img').src = img.currentSrc || img.src; $('#bx-lb-img').alt = img.alt;
+    $('#bx-lb-cap').textContent = cap ? cap.textContent : '';
+    lb.showModal(); lb.dataset.from = '1'; lb._from = b;
+  }));
+  if (lb) {
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+    lb.addEventListener('close', () => { lb._from?.focus(); });
+  }
+
+  // Demo video: no autoplay for people who ask for less motion; they get the controls instead.
+  const vid = document.querySelector('.bx-video video');
+  if (vid && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    vid.removeAttribute('autoplay'); vid.pause(); vid.controls = true;
+  }
+
+  // Thank-you state: a Discord link for testers, only when the owner has filled in data-discord on #bx-done.
+  const discord = ($('#bx-done')?.dataset.discord || '').trim();
+  if (/^https:\/\/(discord\.gg|discord\.com\/invite)\/[A-Za-z0-9-]+$/.test(discord)) { $('#bx-discord-a').href = discord; $('#bx-discord').hidden = false; }
 })();
