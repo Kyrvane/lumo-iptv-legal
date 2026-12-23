@@ -39,7 +39,7 @@
 <div class="wrap narrow doc">
 <h1>Privacy Policy</h1>
 <p class="muted">Lumo IPTV for Android (package <code>nl.kyrvane.lumoiptv</code>)<br>
-Effective date: 20 December 2026 · previous version: 19 December 2026</p>
+Effective date: 24 December 2026 · previous version: 20 December 2026</p>
 
 <p>This Privacy Policy explains which personal data the Lumo IPTV app and its licence server process, for what purposes,
 on which legal basis, how long the data is kept and which rights you have. It is written to meet the requirements of
@@ -78,7 +78,9 @@ processing of your personal data is <b>Kyrvane</b>, the developer of Lumo IPTV, 
 <li>To provide the free 24-hour trial and to verify your Lumo Premium subscription, our server processes a limited set
 of data: a code derived from your Google account, your e-mail address, your subscription status from Google Play
 and basic information about the devices on which you use the app.</li>
-<li>The app contains no advertising and no analytics or tracking tools. We do not sell your data.</li>
+<li>The app contains no advertising and does not track you across apps or websites. We do not sell your data.</li>
+<li>From version 4.1.0 (Beta) the app can send error reports and usage counts to Google Firebase, <b>only if you agree</b>
+when the app asks at the first start. You can change your choice at any time (see <a href="#firebase">section 4.9</a>).</li>
 </ul>
 
 <h2 id="on-device">3. Data that stays on your device</h2>
@@ -107,7 +109,8 @@ Backups stay on your device after uninstalling, until you delete them (see <a hr
 <tr><td>Error reports</td>
 <td data-label="How it is handled">After a crash the app can prepare an error report on your device, with technical details such as the app
 version and the device model. Passwords, tokens, links and addresses are removed from it automatically. The report
-is only shared if you choose to send it with the e-mail app on your device.</td></tr>
+is only shared if you choose to send it with the e-mail app on your device, or, from version 4.1.0, automatically if you
+agreed to share error reports (see <a href="#firebase">section 4.9</a>).</td></tr>
 </table></div>
 
 <h2 id="server">4. Data processed by our server</h2>
@@ -200,6 +203,24 @@ overview is also kept in a Google Sheet in our own Google account. The e-mails a
 hash of it. Ask us at <a href="mailto:lumoiptv.official@gmail.com">lumoiptv.official@gmail.com</a> and we delete your
 tester data.</p>
 
+<h3 id="firebase">4.9 Error reports and usage counts (Firebase, only with your consent)</h3>
+<p>From version 4.1.0 (Beta) the app asks once, at the first start, whether it may share error reports. If you choose
+No, nothing is sent. If you choose Yes, the app uses <b>Firebase Crashlytics</b> and <b>Google Analytics for Firebase</b>
+(both from Google) to help us find and fix errors. The following is then sent to Google:</p>
+<ul>
+<li>when the app stops unexpectedly or an error occurs: the type of error and the place in the code, the time, the app
+version, the device model, the Android version and technical details such as free memory;</li>
+<li>usage counts, such as the number of sessions, when the app was first opened or updated, and which type of error
+occurred (for example "stream" or "playlist"), together with the device type, language and an approximate region derived
+from the IP address;</li>
+<li>random identifiers of this installation of the app, made by Firebase.</li>
+</ul>
+<p>The text of an error is removed before sending, because it can contain a link. Playlists, server names, links, usernames,
+passwords, Beta codes, your e-mail address and what you watch are <b>not</b> sent. The advertising ID is not used, and the
+data is not used for advertising.</p>
+<p>You can withdraw your consent at any time in the app: <i>Settings › Privacy › Share error reports</i>. Reports that were
+not sent yet are then deleted.</p>
+
 <h2 id="third-parties">5. Other services the app connects to</h2>
 <p>Some features connect your device directly to other services. These services receive at least your IP address and
 technical information about the connection. Their own privacy policies apply.</p>
@@ -213,6 +234,10 @@ technical information about the connection. Their own privacy policies apply.</p
 <tr><td>Google Cloud: Cloud Run, Firestore, Secret Manager, Pub/Sub, Cloud Logging</td><td data-label="When">Hosting of our server</td>
 <td data-label="What it receives">The data described in section 4, processed by Google on our behalf as a data processor under the
 <a href="https://cloud.google.com/terms/data-processing-addendum">Google Cloud Data Processing Addendum</a>.</td></tr>
+<tr><td>Google Firebase: Crashlytics and Google Analytics for Firebase</td><td data-label="When">Only if you agreed to share error
+reports (from app version 4.1.0)</td>
+<td data-label="What it receives">The error reports and usage counts described in <a href="#firebase">section 4.9</a>, processed by Google on our
+behalf; see <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</td></tr>
 <tr><td>YouTube (Google), embedded through youtube-nocookie.com</td><td data-label="When">When a trailer is played</td>
 <td data-label="What it receives">Your IP address and the technical data needed to play the video.</td></tr>
 <tr><td>The Movie Database (TMDB)</td><td data-label="When">Only if you enter your own TMDB key and automatic trailer search is on</td>
@@ -248,6 +273,7 @@ and per device</td>
 <td data-label="Legal basis (GDPR article 6)">Performance of the contract (art. 6(1)(b)) and our legitimate interest in handling questions, refunds and disputes (art. 6(1)(f))</td></tr>
 <tr><td>Founding Beta: sign-up, test e-mails, counting test days, feedback and the 1-year reward</td>
 <td data-label="Legal basis (GDPR article 6)">Performance of the agreement you enter by signing up (art. 6(1)(b))</td></tr>
+<tr><td>Error reports and usage counts (Firebase)</td><td data-label="Legal basis (GDPR article 6)">Your consent (art. 6(1)(a)), which you can withdraw at any time in the app</td></tr>
 <tr><td>Voice search</td><td data-label="Legal basis (GDPR article 6)">Your choice to use the feature, after you grant the microphone permission</td></tr>
 </table></div>
 <p>Where we rely on legitimate interest, you have the right to object (see <a href="#rights">section 9</a>).</p>
@@ -275,6 +301,9 @@ history entries (such as TV linked, Beta redeemed, account deleted)</td>
 we keep only your tester number and whether a reward was given, so that the reward cannot be claimed twice.</td></tr>
 <tr><td>Error log and administration log on the server</td>
 <td data-label="Retention">Currently kept without a fixed end date; there is no automatic deletion.</td></tr>
+<tr><td>Error reports in Firebase Crashlytics (only with your consent)</td><td data-label="Retention">90 days.</td></tr>
+<tr><td>Usage data in Google Analytics for Firebase (only with your consent)</td><td data-label="Retention">Data linked to an installation
+identifier: 2 months. Totals that cannot be linked to an installation can be kept longer.</td></tr>
 <tr><td>Request logs in Google Cloud Logging</td><td data-label="Retention">30 days (Google Cloud's default retention).</td></tr>
 <tr><td>Database backups</td><td data-label="Retention">If backups are made, each backup is kept for no longer than 14 days.</td></tr>
 <tr><td>Data on your device</td>
@@ -325,7 +354,8 @@ The copy in Android's backup can also be removed in your Google account's backup
 <li>have your data deleted;</li>
 <li>restrict the processing of your data;</li>
 <li>object to processing based on our legitimate interest;</li>
-<li>receive your data in a structured, commonly used format (data portability).</li>
+<li>receive your data in a structured, commonly used format (data portability);</li>
+<li>withdraw your consent at any time, for example for error reports; this does not affect what happened before.</li>
 </ul>
 <p>Send your request to <a href="mailto:lumoiptv.official@gmail.com">lumoiptv.official@gmail.com</a>. We may ask you to
 send it from the e-mail address linked to your account so that we can verify that the request is yours. We respond
@@ -350,7 +380,9 @@ and freedoms at high risk, we will inform you as required by the GDPR.</p>
 <h2 id="transfers">11. International transfers</h2>
 <p>Our server and database are hosted by Google Cloud in the European Union (see section 4). Google may process data
 outside the European Economic Area, for example in the United States. Such transfers are covered by the Google Cloud
-Data Processing Addendum, which incorporates the European Commission's Standard Contractual Clauses. Services you use
+Data Processing Addendum, which incorporates the European Commission's Standard Contractual Clauses. If you agreed to share
+error reports, Firebase may process them in the United States and other countries where Google has facilities, under Google's
+data processing terms for Firebase. Services you use
 through the app, such as Google sign-in, Google Play, YouTube and your IPTV provider, may also process data outside the
 European Economic Area under their own terms.</p>
 
