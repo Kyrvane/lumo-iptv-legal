@@ -7,7 +7,7 @@ Bring your own content: Lumo IPTV provides no channels, films, series or playlis
 
 <h2 align="center"><a href="https://kyrvane.github.io/lumo-iptv-legal/beta.html">★ Join the Founding Beta: test 14 days, get 1 year free</a></h2>
 
-<p align="center"><a href="https://kyrvane.github.io/lumo-iptv-legal/beta.html"><img src="assets/showcase/tv-home.webp" width="860" alt="Lumo IPTV home screen on a Google TV Streamer (demo content)"></a></p>
+<p align="center"><a href="https://kyrvane.github.io/lumo-iptv-legal/beta.html"><img src="assets/showcase/tv-home.webp" width="860" alt="Lumo IPTV home screen on Android TV (demo content)"></a></p>
 
 <p align="center">
   <img src="assets/showcase/tv-live.webp" width="425" alt="Live TV with picture and channel list (demo channels)">
@@ -25,9 +25,9 @@ Bring your own content: Lumo IPTV provides no channels, films, series or playlis
 
 | Step | What happens |
 |---|---|
-| **1. Now: get your code** | Sign up with the e-mail address of your Google Play account. The first 100 people get a personal beta code by e-mail; after that there is a waitlist. |
-| **2. Google verifies the app** | Lumo IPTV is awaiting verification by Google. **You cannot download it yet.** Keep your code safe. |
-| **3. Download and activate** | After approval you get an e-mail with the Google Play link. Activate the app with your code. |
+| **1. Sign up** | Use the e-mail address of the Google account on your TV, box or tablet. The first 100 people get a personal beta code and the install link by e-mail; after that there is a waitlist. |
+| **2. We add you to the test** | Your address is added to the closed test on Google Play. Until then Google Play cannot find the app. |
+| **3. Install and activate** | Open the link with the same Google account, install Lumo IPTV and enter your code. |
 
 **What you get:** 1 month of Lumo Premium free during the test, plus **1 full year free** after a successful launch if you open Lumo on at least 14 days.
 

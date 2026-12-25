@@ -84,9 +84,14 @@
       cur = name; $$('.scr', screenEl).forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-scr') === name); });
       ring.style.opacity = name === 'live' ? '0' : '.9';
       liveOn = name === 'live' && !reduce; if (liveOn) requestAnimationFrame(liveLoop); else drawLive(0);
-      col = 0; row = 0; place();
+      col = GRID[name] ? GRID[name].col : 0; row = 0; place();
     };
-    var place = function () { ring.style.left = (6 + col * 11.6) + '%'; ring.style.top = (40 + row * 9) + '%'; };
+    // Where the posters are on each screen (percent of the picture), so the ring always sits on a poster.
+    var GRID = { home: { x: 9.7, y: 59.3, w: 11.9, h: 31.5, sx: 13.07, sy: 0, cols: 6, rows: 1, col: 3 },
+      films: { x: 3, y: 15.4, w: 17.7, h: 34.5, sx: 19.06, sy: 40, cols: 5, rows: 2, col: 1 },
+      series: { x: 3, y: 15.4, w: 17.7, h: 34.5, sx: 19.06, sy: 40, cols: 5, rows: 2, col: 1 } };
+    var place = function () { var g = GRID[cur]; if (!g) return; col = Math.min(col, g.cols - 1); row = Math.min(row, g.rows - 1);
+      ring.style.width = g.w + '%'; ring.style.height = g.h + '%'; ring.style.left = (g.x + col * g.sx) + '%'; ring.style.top = (g.y + row * g.sy) + '%'; };
     var say = function (txt) { osd.textContent = txt; osd.classList.add('on'); clearTimeout(osdTimer); osdTimer = setTimeout(function () { osd.classList.remove('on'); }, 1200); };
     var press = function (k, btn) {
       if (btn) { btn.classList.add('press'); setTimeout(function () { btn.classList.remove('press'); }, 160); }
@@ -96,9 +101,9 @@
         case 'series': show('series'); say('Series'); break;
         case 'live': show('live'); say('Live TV · CH ' + ch); break;
         case 'home': show('home'); say('Home'); break;
-        case 'right': col = Math.min(7, col + 1); place(); break;
+        case 'right': col = col + 1; place(); break;
         case 'left': col = Math.max(0, col - 1); place(); break;
-        case 'down': row = Math.min(3, row + 1); place(); break;
+        case 'down': row = row + 1; place(); break;
         case 'up': row = Math.max(0, row - 1); place(); break;
         case 'ok': if (cur === 'home') { show('live'); say('Live TV · CH ' + ch); } else say('OK'); break;
         case 'ch': ch++; if (cur !== 'live') show('live'); say('CH ' + ch + ' · Velocity 4K'); break;
@@ -116,10 +121,11 @@
       var k = script[step++ % script.length];
       press(k, $('.remote button[data-k="' + k + '"]'));
     }, 1600);
+    col = GRID.home.col; place();
     drawLive(0);
   }
 
-  // SRU before/after: a generated scene, soft on the left, sharp on the right.
+  // FSR before/after: a generated scene, soft on the left, sharp on the right.
   var sc = $('#sruCanvas'), sr = $('#sruRange');
   if (sc) {
     var scene = document.createElement('canvas'); scene.width = sc.width; scene.height = sc.height;
