@@ -19,7 +19,7 @@ Bring your own content: Lumo IPTV provides no channels, films, series or playlis
 - **Your own service, one player**: add your own M3U or Xtream Codes service.
 - **Live TV, Films and Series**, with a readable TV guide.
 - **Light and calm**: true black interface, no adverts, made to stay smooth on budget boxes too.
-- **Phone as remote** over your home network.
+- **Phone as remote** over your home network, and [every way to connect or cast to a TV](https://kyrvane.github.io/lumo-iptv-legal/connect.html), in moving 3D pictures.
 
 ## Founding Beta: how it works
 
